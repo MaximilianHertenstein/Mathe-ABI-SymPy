@@ -1,37 +1,25 @@
-# JupyterLite Demo
+# Mathe-Abitur mit SymPy
 
-[![lite-badge](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://jupyterlite.github.io/demo)
+Rechenwege zu Aufgaben aus dem Mathe-Abitur 2026 (Baden-Württemberg, erhöhtes Anforderungsniveau) als interaktive Jupyter-Notebooks mit [SymPy](https://www.sympy.org).
 
-JupyterLite deployed as a static site to GitHub Pages, for demo purposes.
+## ➡️ [Im Browser öffnen](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/)
 
-## ✨ Try it in your browser ✨
+Die Notebooks laufen direkt im Browser, ohne Installation und ohne Anmeldung. Zum Rechnen im Menü auf *Ausführen* und dann auf *Alle Zellen ausführen* klicken.
 
-➡️ **https://jupyterlite.github.io/demo**
+## Notebooks
 
-![github-pages](https://user-images.githubusercontent.com/591645/120649478-18258400-c47d-11eb-80e5-185e52ff2702.gif)
+| Thema | Aufgabe |
+| --- | --- |
+| [Erste Schritte: Ein Ballwurf](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=beispiel.ipynb) | eigenes Beispiel |
+| [Alle Befehle im Überblick](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=befehle.ipynb) | Nachschlagen |
+| [Problemlöseaufgabe](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=problemloesen.ipynb) | Teil A, Aufgabe 6 |
+| [Analysis, Lehrerauswahl I](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=analysis-1.ipynb) | Teil B, Aufgabe 1 |
+| [Analysis, Lehrerauswahl II](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=analysis-2.ipynb) | Teil B, Aufgabe 1 |
+| [Stochastik, Lehrerauswahl I](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=stochastik-1.ipynb) | Teil B, Aufgabe 2 |
+| [Stochastik, Lehrerauswahl II](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=stochastik-2.ipynb) | Teil B, Aufgabe 2 |
+| [Lineare Algebra, Lehrerauswahl I](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=lineare-algebra-1.ipynb) | Teil B, Aufgabe 3 |
+| [Lineare Algebra, Lehrerauswahl II](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=lineare-algebra-2.ipynb) | Teil B, Aufgabe 3 |
 
-## Requirements
+## Veröffentlichung
 
-JupyterLite is being tested against modern web browsers:
-
-- Firefox 90+
-- Chromium 89+
-
-## Deploy your JupyterLite website on GitHub Pages
-
-Check out the guide on the JupyterLite documentation: https://jupyterlite.readthedocs.io/en/latest/quickstart/deploy.html
-
-## Further Information and Updates
-
-For more info, keep an eye on the JupyterLite documentation:
-
-- How-to Guides: https://jupyterlite.readthedocs.io/en/latest/howto/index.html
-- Reference: https://jupyterlite.readthedocs.io/en/latest/reference/index.html
-
-This template provides the Pyodide kernel (`jupyterlite-pyodide-kernel`), the JavaScript kernel (`jupyterlite-javascript-kernel`), and the p5 kernel (`jupyterlite-p5-kernel`), along with other
-optional utilities and extensions to make the JupyterLite experience more enjoyable. See the
-[`requirements.txt` file](requirements.txt) for a list of all the dependencies provided.
-
-For a template based on the Xeus kernel, see the [`jupyterlite/xeus-python-demo` repository](https://github.com/jupyterlite/xeus-python-demo)
-
-
+Jeder Push auf `main` baut die Seite mit [JupyterLite](https://jupyterlite.readthedocs.io) neu und veröffentlicht sie auf GitHub Pages.
