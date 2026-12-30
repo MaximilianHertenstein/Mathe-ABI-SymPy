@@ -1,6 +1,6 @@
 # Mathe-Abitur mit SymPy
 
-Rechenwege zu Aufgaben aus dem Mathe-Abitur 2026 (Baden-Württemberg, erhöhtes Anforderungsniveau) als interaktive Jupyter-Notebooks mit [SymPy](https://www.sympy.org).
+Erklärte Rechenwege zu Aufgaben aus dem Mathe-Abitur 2026 (berufliche Gymnasien in Baden-Württemberg, erhöhtes Anforderungsniveau) als interaktive Jupyter-Notebooks mit [SymPy](https://www.sympy.org).
 
 ## ➡️ [Im Browser öffnen](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/)
 
