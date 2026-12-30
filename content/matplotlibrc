@@ -1,0 +1,16 @@
+# Aussehen der Diagramme (wird von matplotlib automatisch gelesen)
+figure.figsize: 6.4, 3.4
+figure.dpi: 120
+figure.facecolor: white
+axes.grid: True
+axes.spines.top: False
+axes.spines.right: False
+axes.prop_cycle: cycler('color', ['1d4ed8', 'c2410c', '0f766e'])
+grid.color: d5e0ec
+grid.linewidth: 0.8
+lines.linewidth: 2.2
+font.size: 10.5
+xaxis.labellocation: right
+patch.edgecolor: none
+yaxis.labellocation: top
+axes.labelcolor: 143a75
