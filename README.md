@@ -10,6 +10,7 @@ Die Notebooks laufen direkt im Browser, ohne Installation und ohne Anmeldung. Zu
 
 | Thema | Aufgabe |
 | --- | --- |
+| [**Warum Python im Matheabitur?**](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=warum-python.ipynb) | Vergleiche, neue Aufgabenideen, Vorgaben ab 2032 |
 | [Erste Schritte: Ein Ballwurf](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=beispiel.ipynb) | eigenes Beispiel |
 | [Alle Befehle im Überblick](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=befehle.ipynb) | Nachschlagen |
 | [Problemlöseaufgabe](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=problemloesen.ipynb) | Teil A, Aufgabe 6 |
