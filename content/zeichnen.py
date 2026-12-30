@@ -32,27 +32,33 @@ def plot(*graphen, xlabel="x", ylabel="y", **optionen):
 
 
 def film(*angaben, ylim, xlabel="x", ylabel="y"):
-    """Wie plot, aber der letzte Bereich gehört zu einem Parameter, der sich bewegt."""
-    *terme, (x, x_von, x_bis), (a, a_von, a_bis) = angaben
+    """Wie plot, aber die Bereiche nach dem x-Bereich gehören zu Parametern, die nacheinander laufen."""
+    terme = [angabe for angabe in angaben if not isinstance(angabe, tuple)]
+    (x, x_von, x_bis), *parameter = [angabe for angabe in angaben if isinstance(angabe, tuple)]
     fig = plt.figure(figsize=(6.4, 6 * float((ylim[1] - ylim[0]) / (x_bis - x_von)) + 0.9), dpi=100)
     ax = fig.add_subplot(xlabel=xlabel, ylabel=ylabel, xlim=(x_von, x_bis), ylim=ylim)
     ax.spines[["left", "bottom"]].set_position("zero")
     _gleiche_achsen(ax)
     x_werte = np.linspace(float(x_von), float(x_bis), 400)
-    kurven = [(sympy.lambdify([x, a], term, "numpy"), ax.plot([], [])[0]) for term in terme]
-    bilder = []
-    for wert in np.linspace(float(a_von), float(a_bis), 40):
-        for rechne, linie in kurven:
-            linie.set_data(x_werte, np.broadcast_to(rechne(x_werte, wert), x_werte.shape))
-        ax.set_title(f"{a} = {wert:.2f}")
-        if not bilder:
-            fig.tight_layout()
-        fig.canvas.draw()
-        bilder.append(Einzelbild.fromarray(np.asarray(fig.canvas.buffer_rgba())).convert("RGB").quantize(64))
+    namen = [name for name, _, _ in parameter]
+    werte = [float(von) for _, von, _ in parameter]
+    kurven = [(sympy.lambdify([x, *namen], term, "numpy"), ax.plot([], [])[0]) for term in terme]
+    bilder, dauer = [], []
+    for i, (_, von, bis) in enumerate(parameter):
+        for werte[i] in np.linspace(float(von), float(bis), 40):
+            for rechne, linie in kurven:
+                linie.set_data(x_werte, np.broadcast_to(rechne(x_werte, *werte), x_werte.shape))
+            ax.set_title("     ".join(f"{name} = {wert:.2f}" for name, wert in zip(namen, werte)))
+            if not bilder:
+                fig.tight_layout()
+            fig.canvas.draw()
+            bilder.append(Einzelbild.fromarray(np.asarray(fig.canvas.buffer_rgba())).convert("RGB").quantize(64))
+            dauer.append(80)
+        dauer[-1] = 800   # kurze Pause vor dem nächsten Parameter
+    dauer[-1] = 2000      # am Ende längere Pause, dann von vorn
     plt.close(fig)
     datei = io.BytesIO()
-    # am Ende zwei Sekunden Pause, dann von vorn
-    bilder[0].save(datei, "GIF", save_all=True, append_images=bilder[1:], duration=[80] * 39 + [2000], loop=0)
+    bilder[0].save(datei, "GIF", save_all=True, append_images=bilder[1:], duration=dauer, loop=0)
     display(Image(datei.getvalue(), format="gif"))
 
 
