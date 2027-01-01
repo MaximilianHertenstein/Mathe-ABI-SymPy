@@ -31,6 +31,17 @@ def plot(*graphen, xlabel="x", ylabel="y", **optionen):
     plt.show()
 
 
+def _einzelbild(fig):
+    fig.canvas.draw()
+    return Einzelbild.fromarray(np.asarray(fig.canvas.buffer_rgba())).convert("RGB").quantize(64)
+
+
+def _zeige_film(bilder, dauer):
+    datei = io.BytesIO()
+    bilder[0].save(datei, "GIF", save_all=True, append_images=bilder[1:], duration=dauer, loop=0)
+    display(Image(datei.getvalue(), format="gif"))
+
+
 def film(*angaben, ylim, xlabel="x", ylabel="y"):
     """Wie plot, aber die Bereiche nach dem x-Bereich gehören zu Parametern, die nacheinander laufen."""
     terme = [angabe for angabe in angaben if not isinstance(angabe, tuple)]
@@ -51,15 +62,39 @@ def film(*angaben, ylim, xlabel="x", ylabel="y"):
             ax.set_title("     ".join(f"{name} = {wert:.2f}" for name, wert in zip(namen, werte)))
             if not bilder:
                 fig.tight_layout()
-            fig.canvas.draw()
-            bilder.append(Einzelbild.fromarray(np.asarray(fig.canvas.buffer_rgba())).convert("RGB").quantize(64))
+            bilder.append(_einzelbild(fig))
             dauer.append(80)
         dauer[-1] = 800   # kurze Pause vor dem nächsten Parameter
     dauer[-1] = 2000      # am Ende längere Pause, dann von vorn
     plt.close(fig)
-    datei = io.BytesIO()
-    bilder[0].save(datei, "GIF", save_all=True, append_images=bilder[1:], duration=dauer, loop=0)
-    display(Image(datei.getvalue(), format="gif"))
+    _zeige_film(bilder, dauer)
+
+
+def scheiben(term, bereich, anzahlen):
+    """Rotationskörper aus immer mehr Scheiben; jede hat den Radius von ihrem rechten Rand."""
+    x, von, bis = bereich
+    radius = sympy.lambdify(x, term, "numpy")
+    groesster = max(abs(float(radius(wert))) for wert in np.linspace(float(von), float(bis), 200))
+    winkel = np.linspace(0, 2 * np.pi, 49)
+    bilder = []
+    for n in anzahlen:
+        raender = np.linspace(float(von), float(bis), n + 1)
+        radien = np.array([abs(float(radius(rand))) for rand in raender[1:]])
+        # Treppe: an jedem Rand springt der Radius, am Anfang und Ende wird der Körper geschlossen
+        laengs = np.repeat(raender, 2)
+        quer = np.concatenate([[0], np.repeat(radien, 2), [0]])
+        fig = plt.figure(figsize=(6.4, 4.2), dpi=100)
+        ax = fig.add_axes((0, -0.02, 1, 1.02), projection="3d", xlabel="x", zlabel="y",
+                          xlim=(von, bis), ylim=(-groesster, groesster), zlim=(-groesster, groesster))
+        ax.view_init(elev=18, azim=-125)
+        ax.plot_surface(np.outer(laengs, np.ones_like(winkel)), np.outer(quer, np.cos(winkel)),
+                        np.outer(quer, np.sin(winkel)), color="#7d9bf5", rstride=1, cstride=1, linewidth=0, antialiased=False)
+        _gleiche_achsen(ax, 6)
+        volumen = np.pi * sum(radien**2) * float(bis - von) / n
+        fig.text(0.5, 0.93, f"{n} Scheiben, Volumen {volumen:.2f}", ha="center", fontsize=13)
+        bilder.append(_einzelbild(fig))
+        plt.close(fig)
+    _zeige_film(bilder, [900] * (len(bilder) - 1) + [3000])
 
 
 def figur(*figuren):
