@@ -10,6 +10,7 @@ jupyterlite-pyodide-kernel==0.8.7
 jupyterlite-javascript-kernel==0.3.0
 
 # Language support (optional)
+jupyterlab-language-pack-de-DE
 jupyterlab-language-pack-fr-FR
 jupyterlab-language-pack-zh-CN
 

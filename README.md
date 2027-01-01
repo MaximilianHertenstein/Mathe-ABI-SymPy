@@ -2,7 +2,7 @@
 
 Erklärte Rechenwege zu Aufgaben aus dem Mathe-Abitur 2026 (berufliche Gymnasien in Baden-Württemberg, erhöhtes Anforderungsniveau) als interaktive Jupyter-Notebooks mit [SymPy](https://www.sympy.org).
 
-## ➡️ [Im Browser öffnen](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/)
+## ➡️ [Im Browser öffnen](https://maximilianhertenstein.github.io/Mathe-ABI-SymPy/lab/index.html?path=beispiel.ipynb)
 
 Die Notebooks laufen direkt im Browser, ohne Installation und ohne Anmeldung. Zum Rechnen im Menü auf *Ausführen* und dann auf *Alle Zellen ausführen* klicken.
 
